@@ -1,0 +1,57 @@
+@use "../../../styles/variables.scss" as *;
+
+.header {
+  background: $primary;
+  height: 90px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $secondaryWhite;
+  font-size: 24px;
+  font-weight: 600;
+}
+.header__componenst {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.actionNav {
+  order: 1;
+}
+.actionBtns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  order: 2;
+}
+
+@media (max-width: $desktop) {
+  .actionNav {
+    order: 2;
+  }
+  .actionBtns {
+    order: 1;
+  }
+}
+
+@media (max-width: $tablet) {
+  .actionBtns {
+    display: none;
+  }
+  .header {
+    height: 62px;
+  }
+}

@@ -1,24 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.scss";
+import { BrowserRouter } from "react-router-dom";
+import Header from "../src/components/_layout/Header";
+import Hero from "../src/components/section/Hero";
+import ProjectManagement from "../src/components/section/ProjectManagment";
+import WorkTogether from "./components/section/WorkTogether";
+import ChooseYourPlan from "./components/section/ChooseYourPlan";
+import Footer from "./components/_layout/Footer";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="wrapper">
+        <Header />
+        <Hero />
+        <ProjectManagement />
+        <WorkTogether />
+        <ChooseYourPlan />
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }
 

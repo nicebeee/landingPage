@@ -1,0 +1,163 @@
+@use "../../../styles/variables" as *;
+
+.footer {
+  background: $primary;
+  color: $secondaryWhite;
+  padding: 60px 0 30px;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* === Верхняя часть футера === */
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 32px;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: $secondaryWhite;
+
+    p {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__navList {
+    display: flex;
+
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__navItem a {
+    color: $secondaryWhite;
+    font-size: 16px;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 18px;
+
+    a {
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s ease, transform 0.2s ease;
+
+      &:hover {
+        color: #fff;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  &__bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+@media (max-width: $desktop) {
+  .footer__top {
+    gap: 30px;
+  }
+
+  .footer__navList {
+    gap: 6px;
+  }
+
+  .footer__navItem a {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: $tablet) {
+  .footer__top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer__logo p {
+    font-size: 18px;
+  }
+
+  .footer__nav {
+    justify-content: center;
+  }
+
+  .footer__navList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 30px;
+  }
+
+  .footer__navItem a {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .footer__navList {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 8px 24px;
+    justify-content: center;
+  }
+
+  .footer__logo p {
+    font-size: 16px;
+  }
+
+  .footer__socials {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer {
+    padding: 40px 0 20px;
+  }
+
+  .footer__navList {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .footer__navItem a {
+    font-size: 14px;
+  }
+}

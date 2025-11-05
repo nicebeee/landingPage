@@ -1,0 +1,55 @@
+@use "../../../styles/variables" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: 60px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  padding: 0 30px;
+  transition: 0.3s ease;
+  color: #fff;
+  background-color: $primary;
+
+  &:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+
+  &.active {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.secondaryYello {
+  background-color: $secondaryYellow;
+  color: $primary;
+
+  &:hover {
+    background-color: darken($secondaryYellow, 5%);
+  }
+}
+
+.primaryLight {
+  background-color: $primaryLight;
+  color: $secondaryWhite;
+
+  &:hover {
+    background-color: darken($primaryLight, 5%);
+  }
+}
+
+.iconLeft,
+.iconRight {
+  display: flex;
+  align-items: center;
+}
+
+.text {
+  font-weight: 500;
+}

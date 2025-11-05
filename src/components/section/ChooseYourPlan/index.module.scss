@@ -1,0 +1,90 @@
+@use "../../../styles/variables" as *;
+
+.main {
+  background: $secondaryWhite; // например, тёмно-синий фон
+  color: $secondaryBlack;
+  padding: 120px 0;
+  text-align: center;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__content {
+    position: relative;
+    display: inline-block; // чтобы блок подстраивался под текст
+  }
+
+  &__icon {
+    position: absolute;
+    top: 40%;
+    left: 65%;
+    transform: translate(-50%, -50%); // центрируем SVG под текстом
+    width: 230px;
+    height: 30px;
+    z-index: 1; // SVG под текстом
+  }
+
+  &__title {
+    position: relative;
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+    z-index: 2; // текст над SVG
+    color: $secondaryBlack;
+  }
+  &__description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+    color: rgba($secondaryBlack, 0.85);
+  }
+
+  &__cards {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  /* 📱 адаптив */
+  @media (max-width: $desktop) {
+    padding: 80px 0;
+
+    &__title {
+      font-size: 36px;
+    }
+
+    &__description {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: $tablet) {
+    padding: 60px 0;
+    &__title {
+      font-size: 28px;
+    }
+    &__icon {
+      width: 160px;
+      height: 22px;
+      top: 30%;
+      left: 60%;
+      transform: translate(-50%, -50%);
+    }
+  }
+  @media (max-width: 450px) {
+    &__icon {
+      width: 130px;
+      height: 18px;
+      top: 20%;
+      left: 65%;
+      transform: translate(-50%, -50%);
+    }
+  }
+}

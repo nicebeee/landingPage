@@ -1,0 +1,119 @@
+@use "../../../styles/variables.scss" as *;
+
+.card__container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 80px 0;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  color: #222;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: $secondaryYellow;
+  padding: 32px;
+  width: 360px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  text-align: left;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  &__price {
+    font-size: 36px;
+    font-weight: 800;
+    color: $secondaryBlack;
+    margin-bottom: 12px;
+  }
+
+  &__description {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    line-height: 1.4;
+
+    // 🟡 SVG иконка (outline)
+    .card__icon {
+      width: 18px;
+      height: 18px;
+      stroke: $secondaryBlack; // неактивная иконка
+      flex-shrink: 0;
+      transition: stroke 0.3s ease;
+    }
+  }
+
+  &__button {
+    padding: 12px 24px;
+    background: $secondaryWhite;
+    color: $secondaryBlack;
+    border: 1px solid $secondaryYellow;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+
+    &:hover {
+      background: #004fcc;
+      color: $secondaryWhite;
+    }
+  }
+}
+
+// 🟦 Активная карточка
+.active {
+  background: $primary;
+  color: $secondaryWhite;
+  transform: scale(1.05);
+  border-color: $primary;
+  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.3);
+  z-index: 2;
+
+  .card__price {
+    color: $secondaryYellow;
+  }
+
+  .card__icon {
+    stroke: $secondaryYellow;
+  }
+}
+
+.buttonActive {
+  background: $primaryLight;
+  color: $secondaryWhite;
+  border: none;
+
+  &:hover {
+    background: darken($primaryLight, 5%);
+  }
+}
+
+@media (max-width: $mobile) {
+  .card {
+    width: 100%;
+  }
+}

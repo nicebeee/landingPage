@@ -1,0 +1,62 @@
+@use "../../../styles/variables" as *;
+
+.hero {
+  position: relative;
+  background-color: $primary; // базовый фон (например, #043873)
+  background-image: url("./main-bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: $secondaryWhite;
+  padding: 120px 0;
+  overflow: hidden;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__description {
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 520px;
+  }
+
+  &__image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+  }
+
+  @media (max-width: $desktop) {
+    padding: 80px 0;
+
+    .container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    &__image img {
+      max-width: 380px;
+    }
+  }
+}
